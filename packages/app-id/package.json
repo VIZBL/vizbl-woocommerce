@@ -1,0 +1,12 @@
+{
+  "name": "@vizbl/app-id",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "description": "The app's internal identifier and every name derived from it. No imports, no side effects: the storefront runtime bundles it.",
+  "scripts": {
+    "build": "echo app-id: source package, bundled by consumers"
+  },
+  "sideEffects": false
+}

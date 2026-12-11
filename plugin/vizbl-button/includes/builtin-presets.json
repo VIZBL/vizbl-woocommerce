@@ -1,0 +1,292 @@
+[
+  {
+    "id": "vizbl-core-ar",
+    "name": "View in 3D & AR",
+    "by": "Vizbl Core AR",
+    "color": "#1a1aff",
+    "kind": "button",
+    "description": "Opens the 3D model of the product with AR on the phone. Needs a 3D object (tinuuid) per product or variant.",
+    "form": {
+      "name": "View in 3D & AR",
+      "label": "View in 3D & AR",
+      "action": {
+        "type": "vizbl",
+        "widget": "core-ar",
+        "mode": "ar-viewer"
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "vizbl-wallart",
+    "name": "See it on your wall",
+    "by": "Vizbl Wall Art",
+    "color": "#7a3cff",
+    "kind": "button",
+    "description": "Shows the artwork on a wall photo at its real size. Uses the product image and its width and height.",
+    "form": {
+      "name": "See it on your wall",
+      "label": "See it on your wall",
+      "action": {
+        "type": "vizbl",
+        "widget": "wallart",
+        "units": {
+          "dimension": "cm"
+        }
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "vizbl-rugs",
+    "name": "See it in your room",
+    "by": "Vizbl Rugs",
+    "color": "#b8541c",
+    "kind": "button",
+    "description": "Places the rug in a room photo at its real size. Needs the rug size object (tinuuid) per variant.",
+    "form": {
+      "name": "See it in your room",
+      "label": "See it in your room",
+      "action": {
+        "type": "vizbl",
+        "widget": "rugs",
+        "units": {
+          "display": "cm"
+        }
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "vizbl-flooring",
+    "name": "See it on your floor",
+    "by": "Vizbl Flooring",
+    "color": "#5c4a32",
+    "kind": "button",
+    "description": "Covers the floor in a room photo with this flooring. Needs the flooring object (tinuuid) per variant.",
+    "form": {
+      "name": "See it on your floor",
+      "label": "See it on your floor",
+      "action": {
+        "type": "vizbl",
+        "widget": "flooring"
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "vizbl-try-on",
+    "name": "Try it on",
+    "by": "Vizbl AI Try-On",
+    "color": "#e0245e",
+    "kind": "button",
+    "description": "Puts the garment or accessory on a photo of the customer. Uses the product image; set the zone (full body, eyewear, …) per category.",
+    "form": {
+      "name": "Try on",
+      "label": "Try it on",
+      "action": {
+        "type": "vizbl",
+        "widget": "try-on",
+        "product_type": "full-body"
+      },
+      "style": {
+        "look": "primary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "vizbl-3d",
+    "name": "View in 3D",
+    "by": "Vizbl 3D viewer",
+    "color": "#0c5132",
+    "kind": "button",
+    "description": "Opens the 3D model in a viewer window, no AR. Free on all Vizbl plans. Needs a 3D object (tinuuid).",
+    "form": {
+      "name": "View in 3D",
+      "label": "View in 3D",
+      "action": {
+        "type": "vizbl",
+        "widget": "model-viewer"
+      },
+      "style": {
+        "look": "link",
+        "width": "auto"
+      }
+    }
+  },
+  {
+    "id": "size-guide",
+    "name": "Size guide",
+    "by": "Store page",
+    "color": "#6b4eff",
+    "kind": "button",
+    "description": "Opens a page of your store in a window, e.g. a size chart.",
+    "form": {
+      "name": "Size guide",
+      "label": "Size guide",
+      "action": {
+        "type": "page",
+        "url": "/pages/size-guide",
+        "size": "large"
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "watch-video",
+    "name": "Watch video",
+    "by": "YouTube · Vimeo",
+    "color": "#e0245e",
+    "kind": "button",
+    "description": "Plays a product video in a window.",
+    "form": {
+      "name": "Product video",
+      "label": "Watch video",
+      "action": {
+        "type": "page",
+        "url": "https://www.youtube.com/embed/VIDEO_ID",
+        "size": "large"
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "book",
+    "name": "Book a consultation",
+    "by": "Calendly · Cal.com",
+    "color": "#006bff",
+    "kind": "button",
+    "description": "Opens a booking page in a window.",
+    "form": {
+      "name": "Consultation",
+      "label": "Book a consultation",
+      "action": {
+        "type": "page",
+        "url": "https://calendly.com/your-team/30min",
+        "size": "large"
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "quote",
+    "name": "Request a quote",
+    "by": "Typeform · Tally",
+    "color": "#262627",
+    "kind": "button",
+    "description": "Opens a form with product name, SKU and link pre-filled.",
+    "form": {
+      "name": "Request a quote",
+      "label": "Request a quote",
+      "action": {
+        "type": "page",
+        "url": "https://tally.so/r/FORM_ID?product={{ product.title }}&sku={{ variant.sku }}&url={{ product.url }}",
+        "size": "medium"
+      },
+      "style": {
+        "look": "secondary",
+        "width": "full"
+      }
+    }
+  },
+  {
+    "id": "spec-sheet",
+    "name": "Download spec sheet",
+    "by": "File URL or data",
+    "color": "#0c5132",
+    "kind": "button",
+    "description": "Downloads a file for the product or the selected variant.",
+    "form": {
+      "name": "Spec sheet",
+      "label": "Download spec sheet",
+      "action": {
+        "type": "file",
+        "url": "https://cdn.example.com/specs/{{ product.handle }}.pdf",
+        "filename": "{{ product.title }} — spec sheet.pdf"
+      },
+      "style": {
+        "look": "link",
+        "width": "auto"
+      }
+    }
+  },
+  {
+    "id": "whatsapp",
+    "name": "Chat on WhatsApp",
+    "by": "WhatsApp · Telegram",
+    "color": "#25d366",
+    "kind": "button",
+    "description": "Starts a chat with the product name and link in the message.",
+    "form": {
+      "name": "WhatsApp",
+      "label": "Ask on WhatsApp",
+      "action": {
+        "type": "link",
+        "url": "https://wa.me/?text={{ product.title }} {{ product.url }}",
+        "target": "_blank"
+      },
+      "style": {
+        "look": "link",
+        "width": "auto"
+      }
+    }
+  },
+  {
+    "id": "pinterest",
+    "name": "Save to Pinterest",
+    "by": "Pinterest",
+    "color": "#e60023",
+    "kind": "button",
+    "description": "Opens Pinterest with the product image and title.",
+    "form": {
+      "name": "Pinterest",
+      "label": "Save to Pinterest",
+      "action": {
+        "type": "link",
+        "url": "https://www.pinterest.com/pin/create/button/?url={{ product.url }}&media={{ product.image }}&description={{ product.title }}",
+        "target": "_blank"
+      },
+      "style": {
+        "look": "link",
+        "width": "auto"
+      }
+    }
+  },
+  {
+    "id": "product-events",
+    "name": "Send product events",
+    "by": "Zapier · Make · webhook",
+    "color": "#ff4a00",
+    "kind": "connection",
+    "description": "Sends product created / updated / deleted events to a URL.",
+    "connection": {
+      "name": "Product events",
+      "scopes": [
+        "products:read",
+        "events:subscribe"
+      ]
+    }
+  }
+]

@@ -1,0 +1,10 @@
+{
+  "name": "@vizbl/template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "build": "echo template: source package, bundled by consumers"
+  }
+}

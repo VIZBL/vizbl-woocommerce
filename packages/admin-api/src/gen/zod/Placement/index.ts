@@ -1,0 +1,2 @@
+export { getPlacement200Schema, getPlacement401Schema, getPlacementQueryResponseSchema } from "./getPlacementSchema.ts";
+export { setPlacement200Schema, setPlacement400Schema, setPlacement401Schema, setPlacementMutationRequestSchema, setPlacementMutationResponseSchema } from "./setPlacementSchema.ts";

@@ -1,0 +1,14 @@
+{
+  "name": "@vizbl/runtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@vizbl/app-id": "workspace:*",
+    "@vizbl/template": "workspace:*"
+  },
+  "scripts": {
+    "build": "node --experimental-strip-types scripts/build.mjs",
+    "size": "node --experimental-strip-types scripts/build.mjs --check-size"
+  }
+}

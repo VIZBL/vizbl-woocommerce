@@ -1,0 +1,226 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/inter";
+
+/*
+ * Theme of the merchant admin: shadcn/ui's semantic tokens with the Vizbl brand blue as its
+ * primary, the blue of the Vizbl cabinet and Shopify connector (@vizbl/ui-preset: #3556F0, its
+ * subtle fill #EDF1FE), written here in OKLCH like the rest.
+ * White cards on a light gray page, zinc neutrals, the system font.
+ *
+ * Light only. The admin lives in an iframe inside the Shopify, BigCommerce and WordPress admins, all
+ * light; a dark frame would clash with its host. The components' `dark:` styles therefore apply only
+ * under a `.dark` class, which nothing sets, never from the system preference.
+ */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter Variable", sans-serif;
+  --font-heading: var(--font-sans);
+
+  /* A live state (the account's sync): a ring grows out of a dot and fades, every two seconds, as `animate-live`. */
+  --animate-live: live 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  @keyframes live {
+    75%,
+    100% {
+      transform: scale(2.5);
+      opacity: 0;
+    }
+  }
+
+  /*
+   * The drawings on the cards of the link dialog (products/kind-art.tsx): an object lifts off its
+   * shadow, a rug is laid down, a plank lands. Each plays once; its card repeats it while pointed at.
+   */
+  --animate-kind-float: kind-float 2.4s ease-in-out 1;
+  @keyframes kind-float {
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+  --animate-kind-place: kind-place 1.8s ease-out 1 both;
+  @keyframes kind-place {
+    0% {
+      opacity: 0;
+      transform: translateY(-10px) scale(0.92);
+    }
+    40%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  --animate-kind-lay: kind-lay 1.8s ease-out 1 both;
+  @keyframes kind-lay {
+    0% {
+      opacity: 0;
+      transform: translateX(-8px);
+    }
+    30%,
+    100% {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  /* Type roles of the app's own text; `cn` in lib/utils.ts knows them as font sizes. */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.4;
+  --text-heading: 1.0625rem;
+  --text-heading--line-height: 1.35;
+  --text-heading--font-weight: 600;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.15;
+  --text-title--font-weight: 700;
+  --text-title--letter-spacing: -0.02em;
+  /* The one figure a screen is about (the token balance). */
+  --text-display: 2.75rem;
+  --text-display--line-height: 1;
+  --text-display--font-weight: 700;
+  --text-display--letter-spacing: -0.025em;
+
+  /* The radius scale, from one base radius. */
+  --radius-xs: calc(var(--radius) * 0.3);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.8);
+
+  --color-page: var(--page);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-subtle: var(--primary-subtle);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-success: var(--success);
+  --color-success-text: var(--success-text);
+  --color-success-subtle: var(--success-subtle);
+  --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  color-scheme: light;
+  --radius: 0.625rem;
+
+  /*
+   * Zinc light values, except the brand: primary, ring, the first chart color and the sidebar's
+   * primary are the Vizbl blue. Added roles: `page` (the gray behind the cards), the
+   * subtle fills of primary, destructive, success and warning, and success and warning themselves
+   * (warning is the v3 mockup's amber, docs/mockups/v3-screens.html). Success is the green #1ebb26 for
+   * dots, marks and icons beside words; at 2.6:1 on card it is too light for words, so success text is
+   * the same hue darkened to the lightest step that reads (`success-text`).
+   * Measured (WCAG 2): text on card 16.8:1, on page 15.5:1; secondary text on card 5.1:1, on page
+   * 4.7:1; white on primary 5.6:1; primary text on card 5.6:1, on page 5.2:1, on its subtle fill
+   * 5.0:1; input border on card 3.6:1; destructive on card 5.7:1, on its fill 5.2:1; success text on card
+   * 4.9:1, on page 4.5:1, on its fill 4.6:1; warning on card 5.5:1, on its fill 5.0:1.
+   */
+  --page: oklch(0.9707 0.0026 286.29);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2316 0.0038 286.09);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.2316 0.0038 286.09);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2316 0.0038 286.09);
+  --primary: oklch(0.5321 0.2327 267.75);
+  --primary-foreground: oklch(1 0 0);
+  --primary-subtle: oklch(0.9589 0.0179 272.31);
+  --secondary: oklch(0 0 0 / 4%);
+  --secondary-foreground: oklch(0.2316 0.0038 286.09);
+  --muted: oklch(0.9707 0.0026 286.29);
+  --muted-foreground: oklch(0.5399 0.0077 286.13);
+  --accent: oklch(0 0 0 / 6%);
+  --accent-foreground: oklch(0.2316 0.0038 286.09);
+  --destructive: oklch(0.5329 0.2255 27.27);
+  --destructive-subtle: oklch(0.97 0.014 27.27);
+  --success: oklch(0.6899 0.22 143.15);
+  --success-text: oklch(0.53 0.176 143.15);
+  --success-subtle: oklch(0.97 0.03 143.15);
+  --warning: oklch(0.523 0.1009 77.07);
+  --warning-subtle: oklch(0.9681 0.0409 90.24);
+  --border: oklch(0.8652 0.0068 286.24);
+  --input: oklch(0.6217 0.0074 286.17);
+  --ring: oklch(0.5321 0.2327 267.75);
+  --chart-1: oklch(0.5321 0.2327 267.75);
+  --chart-2: oklch(0.6998 0.1109 212.72);
+  --chart-3: oklch(0.5295 0.191 278.34);
+  --chart-4: oklch(0.7652 0.1752 62.57);
+  --chart-5: oklch(0.6483 0.0073 286.18);
+  --sidebar: oklch(0.9707 0.0026 286.29);
+  --sidebar-foreground: oklch(0.2316 0.0038 286.09);
+  --sidebar-primary: oklch(0.5321 0.2327 267.75);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0 0 0 / 6%);
+  --sidebar-accent-foreground: oklch(0.2316 0.0038 286.09);
+  --sidebar-border: oklch(0.8652 0.0068 286.24);
+  --sidebar-ring: oklch(0.5321 0.2327 267.75);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans antialiased;
+  }
+  body {
+    @apply bg-page text-sm text-foreground;
+    margin: 0;
+  }
+  /* Elements without their own focus style (router links, native selects) get the shared ring. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  a {
+    text-underline-position: from-font;
+    text-decoration-thickness: from-font;
+  }
+}
+
+/*
+ * Reduced motion: transitions and keyframe animations of the app and the components (switch thumb,
+ * chevrons, dialog zoom) end at once, so state changes still land and their end events still fire.
+ * Unlayered on purpose: it then outranks every layered utility without !important.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms;
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    scroll-behavior: auto;
+  }
+}

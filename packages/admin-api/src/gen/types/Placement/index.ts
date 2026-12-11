@@ -1,0 +1,2 @@
+export type { GetPlacement200, GetPlacement401, GetPlacementQuery, GetPlacementQueryResponse } from "./GetPlacement.ts";
+export type { SetPlacement200, SetPlacement400, SetPlacement401, SetPlacementMutation, SetPlacementMutationRequest, SetPlacementMutationResponse } from "./SetPlacement.ts";

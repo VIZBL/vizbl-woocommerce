@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "vizbl-button/buttons",
+  "title": "Vizbl",
+  "category": "woocommerce",
+  "icon": "button",
+  "description": "Where the Vizbl button goes on the product page.",
+  "textdomain": "vizbl",
+  "supports": { "html": false, "multiple": false },
+  "editorScript": "file:./editor.js"
+}

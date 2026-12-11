@@ -1,0 +1,19 @@
+{
+  // Its own program: React 19 here, React 18 in the old admin, and type packages hoisted for one
+  // of them would leak into the other. `react` resolves to this package's types for every import,
+  // including those inside dependencies. `@/` is the alias the shadcn components use.
+  "extends": "../../tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+      "@vizbl/runtime/look": ["../runtime/src/look.ts"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "react-dom": ["./node_modules/@types/react-dom"],
+      "react-dom/*": ["./node_modules/@types/react-dom/*"]
+    }
+  },
+  "include": ["src", "test"],
+  "exclude": ["node_modules", "dist"]
+}
